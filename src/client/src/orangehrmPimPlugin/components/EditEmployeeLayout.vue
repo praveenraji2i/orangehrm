@@ -172,7 +172,9 @@ export default {
     padding: 1rem;
     box-sizing: border-box;
     @include oxd-respond-to('md') {
-      width: 220px;
+      width: auto;
+      min-width: 220px;
+      flex-shrink: 0;
     }
   }
   &-content {
@@ -186,6 +188,11 @@ export default {
     padding-left: 1rem;
     padding-right: 1rem;
     word-break: break-word;
+    @include oxd-respond-to('md') {
+      // keep a long employee name from widening the tab column
+      width: 0;
+      min-width: 100%;
+    }
     & .--strong {
       font-weight: 700;
       font-size: 1.2rem;
